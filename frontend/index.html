@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#081321">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='pathguard-favicon.png') }}">
+    <title>PATHGUARD AI | Proactive Road Safety Network</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#overview">
+            <img class="brand-logo" src="{{ url_for('static', filename='pathguard-mark.png') }}" alt="PATHGUARD AI emblem">
+            <span>PATHGUARD <strong>AI</strong></span>
+        </a>
+
+        <nav class="navigation">
+            <a href="#overview">Overview</a>
+            <a href="#intelligence">AI Intelligence</a>
+            <a href="#community">Community</a>
+            <a href="#network">Hazard Network</a>
+        </nav>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+    </header>
+
+    <main class="dashboard" id="overview">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow"><span></span> PROACTIVE ROAD SAFETY NETWORK</div>
+                <h1>See risks<br><span>earlier.</span></h1>
+                <p>
+                    An AI-powered road safety platform combining road-scene
+                    intelligence, verified hazard data and proactive
+                    location-based safety alerts.
+                </p>
+                <div class="hero-actions">
+                    <a href="#intelligence" class="primary-button">Explore AI Intelligence <span>→</span></a>
+                    <a href="#network" class="secondary-button">View Hazard Network</a>
+                </div>
+                <div class="hero-trust">
+                    <span class="status-dot"></span>
+                    AI-POWERED ROAD SAFETY INTELLIGENCE
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-card">
+                    <div class="visual-top">
+                        <span>PATHGUARD NETWORK</span>
+                        <span class="live-pill"><i></i> ACTIVE</span>
+                    </div>
+                    <div class="radar">
+                        <div class="radar-sweep"></div>
+                        <div class="radar-ring ring-one"></div>
+                        <div class="radar-ring ring-two"></div>
+                        <div class="radar-ring ring-three"></div>
+                        <span class="radar-point point-one"></span>
+                        <span class="radar-point point-two"></span>
+                        <span class="radar-point point-three"></span>
+                        <div class="radar-center">P</div>
+                    </div>
+                    <div class="visual-bottom">
+                        <span>ROAD RISK INTELLIGENCE</span>
+                        <span>LIVE DEMONSTRATION</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="metrics">
+            <article class="metric-card">
+                <div class="metric-top"><span class="metric-icon">⌖</span><span class="metric-label">NETWORK</span></div>
+                <p>Verified hazards</p>
+                <h2 id="hazard-count">—</h2>
+                <span class="metric-note">In hazard network</span>
+            </article>
+
+            <article class="metric-card">
+                <div class="metric-top"><span class="metric-icon">◉</span><span class="metric-label">COMMUNITY</span></div>
+                <p>Community reports</p>
+                <h2 id="report-count">—</h2>
+                <span class="metric-note">Submitted reports</span>
+            </article>
+
+            <article class="metric-card">
+                <div class="metric-top"><span class="metric-icon">⌁</span><span class="metric-label">SAFETY</span></div>
+                <p>Safety alerts</p>
+                <h2 id="alert-count">—</h2>
+                <span class="metric-note">Recorded alerts</span>
+            </article>
+
+            <article class="metric-card engine-card">
+                <div class="metric-top"><span class="metric-icon">✳</span><span class="metric-label">AI ENGINE</span></div>
+                <p>Vision engine</p>
+                <h2 class="engine-status">READY</h2>
+                <span class="metric-note">Road-scene analysis</span>
+            </article>
+        </section>
+
+        <section class="content-section" id="intelligence">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">AI-POWERED VISION</div>
+                    <h2>Road Scene Intelligence</h2>
+                    <p>Analyse road scenes to identify vehicles and pedestrians using computer vision.</p>
+                </div>
+                <span class="section-tag">VISION ENGINE 01</span>
+            </div>
+
+            <div class="intelligence-grid">
+                <article class="panel analysis-card">
+                    <div class="card-heading">
+                        <div>
+                            <div class="card-kicker">PULSE VISION ENGINE</div>
+                            <h3>AI Scene Analysis</h3>
+                        </div>
+                        <span class="live-indicator"><i></i> ENGINE READY</span>
+                    </div>
+
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-symbol">↑</div>
+                        <h3>Upload a road image</h3>
+                        <p>Supported formats: JPG, JPEG and PNG</p>
+                        <input type="file" id="media-input" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+                        <label for="media-input" class="upload-button">Select Image</label>
+                        <span class="file-name" id="file-name">No file selected</span>
+                    </div>
+
+                    <button class="primary-button analyse-button" id="analyse-button">
+                        Start Analysis <span>→</span>
+                    </button>
+
+                    <div class="analysis-result" id="analysis-result"></div>
+                </article>
+
+                <article class="panel insight-card">
+                    <div class="card-kicker">INTELLIGENCE PIPELINE</div>
+                    <h3>From vision to awareness</h3>
+
+                    <div class="pipeline">
+                        <div class="pipeline-step">
+                            <span class="pipeline-number">01</span>
+                            <div><h4>Road-scene detection</h4><p>AI identifies road users and vehicles from uploaded images.</p></div>
+                        </div>
+                        <div class="pipeline-step">
+                            <span class="pipeline-number">02</span>
+                            <div><h4>Risk evidence review</h4><p>Potential hazards can be reviewed before being published.</p></div>
+                        </div>
+                        <div class="pipeline-step">
+                            <span class="pipeline-number">03</span>
+                            <div><h4>Verified hazard intelligence</h4><p>Confirmed hazards become part of the location-based network.</p></div>
+                        </div>
+                        <div class="pipeline-step">
+                            <span class="pipeline-number">04</span>
+                            <div><h4>Proactive safety awareness</h4><p>Location intelligence supports safer road-user decisions.</p></div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section" id="community">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">COMMUNITY INTELLIGENCE</div>
+                    <h2>Report a Road Hazard</h2>
+                    <p>Help build a shared picture of road safety conditions.</p>
+                </div>
+                <span class="section-tag">COMMUNITY NETWORK</span>
+            </div>
+
+            <div class="community-grid">
+                <article class="panel report-card">
+                    <div class="card-kicker">CONTRIBUTE TO SAFER ROADS</div>
+                    <h3>Submit a hazard report</h3>
+                    <form id="report-form">
+                        <label for="reporter-type">Reporter type</label>
+                        <select id="reporter-type" required>
+                            <option value="pedestrian">Pedestrian</option>
+                            <option value="two-wheeler rider">Two-wheeler rider</option>
+                            <option value="community">Community member</option>
+                        </select>
+
+                        <label for="report-description">Hazard description</label>
+                        <textarea id="report-description" rows="4" placeholder="Describe the road hazard and its location..." required></textarea>
+
+                        <div class="coordinate-grid">
+                            <div>
+                                <label for="report-latitude">Latitude</label>
+                                <input id="report-latitude" type="number" step="any" placeholder="e.g. 13.0827" required>
+                            </div>
+                            <div>
+                                <label for="report-longitude">Longitude</label>
+                                <input id="report-longitude" type="number" step="any" placeholder="e.g. 80.2707" required>
+                            </div>
+                        </div>
+
+                        <button type="button" class="secondary-button location-button" id="locate-report">Use My Location</button>
+                        <button type="submit" class="primary-button submit-button">Submit Report <span>→</span></button>
+                        <p class="form-status" id="report-status" aria-live="polite"></p>
+                    </form>
+                </article>
+
+                <article class="panel map-card">
+                    <div class="card-heading">
+                        <div>
+                            <div class="card-kicker">GEOSPATIAL INTELLIGENCE</div>
+                            <h3>Verified Hazard Map</h3>
+                        </div>
+                        <span class="registry-status">VERIFIED DATA</span>
+                    </div>
+                    <div id="hazard-map"></div>
+                    <p class="map-note">Only verified hazards are displayed on this network map.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section" id="network">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">LOCATION-BASED INTELLIGENCE</div>
+                    <h2>Hazard Network</h2>
+                    <p>Verified road hazards available in the current network.</p>
+                </div>
+                <span class="section-tag">NETWORK STATUS: ACTIVE</span>
+            </div>
+
+            <div class="panel hazard-panel">
+                <div class="card-heading">
+                    <div><h3>Verified Hazard Registry</h3><p>Reviewed road-safety information</p></div>
+                    <span class="registry-status">LIVE DATABASE</span>
+                </div>
+                <div class="hazard-list" id="hazard-list">
+                    <div class="empty-state">Loading hazard network...</div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <a class="brand footer-brand" href="#overview"><img class="footer-logo" src="{{ url_for('static', filename='pathguard-mark.png') }}" alt=""><span>PATHGUARD <strong>AI</strong></span></a>
+            <p>Proactive Road Safety Network</p>
+            <span>AI-POWERED ROAD SAFETY INTELLIGENCE</span>
+        </footer>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
